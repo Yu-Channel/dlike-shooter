@@ -1,0 +1,50 @@
+{
+	"categories": [
+		{
+			"uuid": "92150bc2-1a91-4eb4-af4c-c9dca46dda29",
+			"title": "Task",
+			"color": "70bafa"
+		}
+	],
+	"stages": [
+		{
+			"uuid": "1e2fd8ee-f54b-454b-8e6a-126e0a368f4e",
+			"title": "Todo",
+			"tasks": [
+				"fe99443c-855e-46f5-8077-09af3d5c2bf4"
+			]
+		},
+		{
+			"uuid": "205e7817-c8f1-4030-8c7d-83a40fe00a67",
+			"title": "Doing",
+			"tasks": []
+		},
+		{
+			"uuid": "6c1b1548-ba07-4db3-a24a-a3a7cc21a93e",
+			"title": "Done",
+			"tasks": []
+		}
+	],
+	"tasks": [
+		{
+			"uuid": "fe99443c-855e-46f5-8077-09af3d5c2bf4",
+			"title": "自機が敵機にあたったときのダメージ処理",
+			"description": "",
+			"category": "92150bc2-1a91-4eb4-af4c-c9dca46dda29",
+			"steps": []
+		}
+	],
+	"layout": {
+		"columns": [
+			[
+				"1e2fd8ee-f54b-454b-8e6a-126e0a368f4e"
+			],
+			[
+				"205e7817-c8f1-4030-8c7d-83a40fe00a67"
+			],
+			[
+				"6c1b1548-ba07-4db3-a24a-a3a7cc21a93e"
+			]
+		]
+	}
+}

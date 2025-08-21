@@ -1,0 +1,61 @@
+[gd_scene load_steps=3 format=3 uid="uid://ch3qpxanpnday"]
+
+[ext_resource type="Script" uid="uid://c1i562dlfl2va" path="res://Src/main_menu.gd" id="1_a1x2v"]
+[ext_resource type="FontFile" uid="uid://dg3mdqxhm8f5" path="res://mplus-1c-regular.ttf" id="2_unnw3"]
+
+[node name="Main_menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a1x2v")
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.627451, 1, 1, 1)
+metadata/_edit_lock_ = true
+
+[node name="Start_Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 504.0
+offset_top = 280.0
+offset_right = 644.0
+offset_bottom = 360.0
+pivot_offset = Vector2(70, 40)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("2_unnw3")
+theme_override_font_sizes/font_size = 50
+text = "Start"
+
+[node name="Exit_Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 504.0
+offset_top = 416.0
+offset_right = 644.0
+offset_bottom = 496.0
+pivot_offset = Vector2(70, 40)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("2_unnw3")
+theme_override_font_sizes/font_size = 50
+text = "Exit"
+
+[node name="Title_Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 24.0
+offset_right = 1034.0
+offset_bottom = 236.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("2_unnw3")
+theme_override_font_sizes/font_size = 150
+text = "タイトル"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Start_Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Exit_Button" to="." method="_on_exit_button_pressed"]

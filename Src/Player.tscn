@@ -1,0 +1,80 @@
+[gd_scene load_steps=5 format=3 uid="uid://dkdd5keow53vk"]
+
+[ext_resource type="Script" uid="uid://y5acd5koli8v" path="res://Src/player.gd" id="1_q0bm2"]
+[ext_resource type="Script" uid="uid://bhyn6tefpgqod" path="res://Src/gaze_direction.gd" id="2_lx6hh"]
+[ext_resource type="Script" uid="uid://d0glfec6kgxx6" path="res://Src/equip_weapon.gd" id="2_mxrvx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iykqw"]
+radius = 2.0
+
+[node name="Player" type="Area2D"]
+script = ExtResource("1_q0bm2")
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_iykqw")
+
+[node name="Equip_weapon" type="Node2D" parent="."]
+script = ExtResource("2_mxrvx")
+
+[node name="Gaze_direction" type="Node2D" parent="."]
+visible = false
+script = ExtResource("2_lx6hh")
+
+[node name="ColorRect" type="ColorRect" parent="Gaze_direction"]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -2.0
+offset_right = 1400.0
+offset_bottom = 2.0
+grow_vertical = 2
+color = Color(0, 0.784314, 1, 1)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+color = Color(0.850055, 0.752687, 0.449391, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionPoint" type="ColorRect" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 1, 1, 1)
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = -23.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Node_Timer" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Cooldown_main_attack" type="Timer" parent="Node_Timer"]
+one_shot = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

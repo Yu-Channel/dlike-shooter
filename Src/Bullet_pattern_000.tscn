@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dmcrw37x1nbct"]
+
+[ext_resource type="Script" uid="uid://caq07s47wdpxb" path="res://Src/bullet_pattern_000.gd" id="1_h7vqr"]
+
+[node name="Bullet_pattern_000" type="Node2D"]
+script = ExtResource("1_h7vqr")

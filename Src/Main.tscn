@@ -1,0 +1,113 @@
+[gd_scene load_steps=6 format=3 uid="uid://dopjx4echwfn7"]
+
+[ext_resource type="Script" uid="uid://c48uv3xtuxdtt" path="res://Src/main.gd" id="1_jukik"]
+[ext_resource type="Script" uid="uid://6qy0ld01jvk5" path="res://Src/data_weapon.gd" id="2_e31hy"]
+[ext_resource type="FontFile" uid="uid://dg3mdqxhm8f5" path="res://mplus-1c-regular.ttf" id="3_5cfj6"]
+[ext_resource type="Script" uid="uid://bqqt8yjdhhc4n" path="res://Src/debug_label.gd" id="4_ij477"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2fwld"]
+size = Vector2(1351, 894)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_jukik")
+metadata/_edit_lock_ = true
+
+[node name="Data" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Data_weapon" type="Control" parent="Data"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_e31hy")
+
+[node name="Layer_Player" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_lock_ = true
+
+[node name="Layer_Player_Bullet" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_lock_ = true
+
+[node name="Layer_Enemy" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_lock_ = true
+
+[node name="Layer_Enemy_Bullet" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_lock_ = true
+
+[node name="Layer_Timer" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="Timer_Enemy_spawn" type="Timer" parent="Layer_Timer"]
+wait_time = 3.0
+autostart = true
+
+[node name="Debug_Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_constants/outline_size = 4
+script = ExtResource("4_ij477")
+DEBUG_FLAG = 1
+
+[node name="Bullet_Area" type="Area2D" parent="."]
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet_Area"]
+position = Vector2(590.5, 356)
+shape = SubResource("RectangleShape2D_2fwld")
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_lock_ = true
+
+[node name="Survival_time_Label" type="Label" parent="UI"]
+layout_mode = 0
+offset_top = 38.0
+offset_right = 1152.0
+offset_bottom = 108.0
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("3_5cfj6")
+theme_override_font_sizes/font_size = 50
+text = "00.00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Main_menu_Button" type="Button" parent="UI"]
+visible = false
+layout_mode = 0
+offset_left = 428.0
+offset_top = 293.0
+offset_right = 728.0
+offset_bottom = 344.0
+theme_override_fonts/font = ExtResource("3_5cfj6")
+theme_override_font_sizes/font_size = 30
+text = "Back to Main menu"
+
+[connection signal="timeout" from="Layer_Timer/Timer_Enemy_spawn" to="." method="_on_timer_enemy_spawn_timeout"]
+[connection signal="pressed" from="UI/Main_menu_Button" to="." method="_on_main_menu_button_pressed"]

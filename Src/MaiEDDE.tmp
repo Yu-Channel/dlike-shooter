@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://dopjx4echwfn7"]
+
+[ext_resource type="PackedScene" uid="uid://dkdd5keow53vk" path="res://Src/Player.tscn" id="1_jbo7p"]
+[ext_resource type="Script" path="res://Src/main.gd" id="1_jukik"]
+[ext_resource type="PackedScene" uid="uid://dgr64brfpwm2b" path="res://Src/Enemy.tscn" id="3_dk3su"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_jukik")
+
+[node name="Layer-Player" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Player" parent="Layer-Player" instance=ExtResource("1_jbo7p")]
+position = Vector2(436, 424)
+MOVE_SPEED_DEF = null
+
+[node name="Layer-Enemy" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Enemy" parent="Layer-Enemy" instance=ExtResource("3_dk3su")]
+position = Vector2(438, 242)
